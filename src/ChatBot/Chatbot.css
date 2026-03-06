@@ -1,10 +1,10 @@
-.chatbot {
+.chatbot-container {
     position: fixed;
-    bottom: 20px;
+    bottom: 68px;
     right: 20px;
     width: 380px;
     height: 600px;
-    max-height: 85vh;
+    max-height: calc(100vh - 120px);
     background-color: var(--bg-color);
     border-radius: var(--border-radius-main);
     box-shadow: var(--shadow-main);
@@ -13,4 +13,66 @@
     overflow: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     border: 1px solid var(--border-color);
+    z-index: 1000;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.95);
+    transform-origin: bottom right;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chatbot-container.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0) scale(1);
+}
+
+.chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--border-radius-pill);
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    border: none;
+    box-shadow: var(--shadow-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 1001;
+}
+
+.chatbot-toggle:hover {
+    background-color: var(--primary-hover-color);
+    transform: scale(1.05);
+}
+
+.chatbot-toggle:active {
+    transform: scale(0.95);
+}
+
+.chatbot-toggle .chatbot-toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+@keyframes spin-in {
+    0% {
+        transform: rotate(-180deg) scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.chatbot-toggle.open .chatbot-toggle-icon {
+    animation: spin-in 0.3s ease forwards;
+    filter: brightness(0) invert(1);
 }
