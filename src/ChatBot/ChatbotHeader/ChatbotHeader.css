@@ -1,0 +1,46 @@
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--padding-main);
+    background-color: var(--bg-white);
+    border-top-left-radius: var(--border-radius-main);
+    border-top-right-radius: var(--border-radius-main);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+.chatbot-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chatbot-info .logo {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--border-radius-pill);
+    object-fit: contain;
+    background-color: var(--primary-color);
+    padding: 2px;
+}
+
+.chatbot-info h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.chatbot-actions .close-btn {
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-secondary);
+    line-height: 1;
+    font-weight: 300;
+}
+
+.chatbot-actions .close-btn:hover {
+    color: var(--text-primary);
+}

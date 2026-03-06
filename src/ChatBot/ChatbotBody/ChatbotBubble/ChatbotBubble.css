@@ -1,0 +1,58 @@
+.chatbot-bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 85%;
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.bot-message .message-text {
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-main);
+    border-bottom-left-radius: 2px;
+    padding: var(--padding-bubble);
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: var(--shadow-sm);
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.user-message .message-text {
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    border-radius: var(--border-radius-main);
+    border-bottom-right-radius: 2px;
+    padding: var(--padding-bubble);
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: var(--shadow-sm);
+}
+
+.message .logo {
+    border-radius: var(--border-radius-pill);
+    margin-bottom: 2px;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    padding: 4px;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+}
