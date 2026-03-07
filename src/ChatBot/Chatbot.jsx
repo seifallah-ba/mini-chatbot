@@ -30,7 +30,7 @@ const Chatbot = ({ title = "Customer Support", logo }) => {
                     <ChatbotFooter loading={loading} sendMessage={sendMessage} />
                 </div>
                 {/* ChatbotToggle */}
-                <button className={`chatbot-toggle ${isOpen ? 'open' : ''}`} onClick={() => setIsOpen(!isOpen)}>
+                <button className={`chatbot-toggle ${isOpen ? 'open' : ''}`} data-testid="chatbot-toggle" onClick={() => setIsOpen(!isOpen)}>
                     <img src={isOpen ? chevronDown : logo} className="chatbot-toggle-icon" width={24} height={24} />
                 </button>
             </div>
