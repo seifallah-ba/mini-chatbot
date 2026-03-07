@@ -12,8 +12,8 @@ const ChatbotBody = ({ chatMessages }) => {
     return (
         <div ref={chatbotRef} className="chatbot-body">
             {
-                chatMessages?.map((item) => (
-                    <ChatbotBubble key={item?.id} item={item} />
+                chatMessages?.map((item, id) => (
+                    <ChatbotBubble key={id} messages={item} />
                 ))
             }
         </div>
