@@ -1,15 +1,14 @@
-import viteLogo from '/vite.svg'
 import chevronDown from '/chevron-down.svg'
 
 import './ChatbotHeader.css'
 
-const ChatbotHeader = ({ setIsOpen }) => {
+const ChatbotHeader = ({ title, logo, setIsOpen }) => {
 
     return (
         <div className="chatbot-header">
             <div className="chatbot-info">
-                <img src={viteLogo} className="logo" alt="Customer Support" width={20} height={20} />
-                <h4>Customer Support</h4>
+                <img src={logo} className="logo" width={20} height={20} />
+                <h4>{title}</h4>
             </div>
             <div className="chatbot-actions">
                 <span className="close-btn" onClick={() => setIsOpen && setIsOpen(false)}>

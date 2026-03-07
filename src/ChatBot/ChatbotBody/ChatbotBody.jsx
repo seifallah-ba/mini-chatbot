@@ -1,23 +1,22 @@
+import { useEffect, useRef, memo } from "react"
 import ChatbotBubble from "./ChatbotBubble/ChatbotBubble"
 import "./ChatbotBody.css"
-import { useEffect, useRef } from "react"
 
-const ChatbotBody = ({ chatMessages }) => {
+const ChatbotBody = memo(({ chatMessages }) => {
     const chatbotRef = useRef()
 
     useEffect(() => {
         chatbotRef?.current?.scrollTo({ top: chatbotRef.current.scrollHeight, behaviour: 'smooth' })
-            , [chatMessages]
-    })
+    }, [chatMessages])
+
     return (
         <div ref={chatbotRef} className="chatbot-body">
             {
-                chatMessages?.map((item, id) => (
-                    <ChatbotBubble key={id} messages={item} />
-                ))
-            }
+                chatMessages?.map((item) => (
+                    <ChatbotBubble key={item[0]?.id} messages={item} />
+                ))}
         </div>
     )
-}
+})
 
 export default ChatbotBody

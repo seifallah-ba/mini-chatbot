@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import viteLogo from '/vite.svg'
 import './ChatbotBubble.css'
 
-const ChatbotBubble = ({ messages }) => {
+const ChatbotBubble = memo(({ messages }) => {
     const isGroup = messages?.length > 1;
 
     return (
@@ -30,6 +31,6 @@ const ChatbotBubble = ({ messages }) => {
             }
         </div>
     )
-}
+})
 
 export default ChatbotBubble

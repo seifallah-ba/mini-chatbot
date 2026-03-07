@@ -21,7 +21,7 @@
     height: 38px;
     border-radius: var(--border-radius-pill);
     object-fit: contain;
-    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
     padding: 2px;
 }
 
