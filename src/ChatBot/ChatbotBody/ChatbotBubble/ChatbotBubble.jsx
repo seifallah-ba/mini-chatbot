@@ -1,8 +1,9 @@
 import { memo } from 'react'
-import viteLogo from '/vite.svg'
+import { useChatbotConfig } from '../../../context/ChatbotContext'
 import './ChatbotBubble.css'
 
 const ChatbotBubble = memo(({ messages }) => {
+    const { logo } = useChatbotConfig()
     const isGroup = messages?.length > 1;
 
     return (
@@ -13,9 +14,9 @@ const ChatbotBubble = memo(({ messages }) => {
                     return (
                         <div className="chatbot-bubble" key={item?.id}>
                             <div className={`message ${item?.role}-message`}>
-                                {item.role === 'bot' && (
+                                {item.role === 'bot' && logo && (
                                     <img
-                                        src={viteLogo}
+                                        src={logo}
                                         className="logo"
                                         alt="bot logo"
                                         width={15}

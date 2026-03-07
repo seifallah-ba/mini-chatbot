@@ -1,9 +1,11 @@
 import Chatbot from './ChatBot/Chatbot'
+import supportLogo from '/support.svg'
+
 function App() {
 
   return (
     <>
-      <Chatbot />
+      <Chatbot title="Customer Support" logo={supportLogo} />
     </>
 
   )

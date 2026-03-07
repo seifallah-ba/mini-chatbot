@@ -1,13 +1,15 @@
 import chevronDown from '/chevron-down.svg'
+import { useChatbotConfig } from '../../context/ChatbotContext'
 
 import './ChatbotHeader.css'
 
-const ChatbotHeader = ({ title, logo, setIsOpen }) => {
+const ChatbotHeader = ({ setIsOpen }) => {
+    const { title, logo } = useChatbotConfig()
 
     return (
         <div className="chatbot-header">
             <div className="chatbot-info">
-                <img src={logo} className="logo" width={20} height={20} />
+                {logo && <img src={logo} className="logo" width={20} height={20} />}
                 <h4>{title}</h4>
             </div>
             <div className="chatbot-actions">
