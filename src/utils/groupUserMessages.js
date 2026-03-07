@@ -1,4 +1,3 @@
-
 export function groupUserMessages(messages) {
     const groups = [];
 

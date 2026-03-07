@@ -1,10 +1,10 @@
-import chevronDown from '/chevron-down.svg'
-import { useChatbotConfig } from '../../context/ChatbotContext'
+import { useChatbotConfig } from '../../context/ChatbotContext';
+import chevronDown from '/chevron-down.svg';
 
-import './ChatbotHeader.css'
+import './ChatbotHeader.css';
 
 const ChatbotHeader = ({ setIsOpen }) => {
-    const { title, logo } = useChatbotConfig()
+    const { title, logo } = useChatbotConfig();
 
     return (
         <div className="chatbot-header">
@@ -18,7 +18,7 @@ const ChatbotHeader = ({ setIsOpen }) => {
                 </span>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default ChatbotHeader
+export default ChatbotHeader;

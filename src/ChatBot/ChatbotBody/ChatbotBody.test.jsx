@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import ChatbotBody from './ChatbotBody';
+import { describe, expect, it } from 'vitest';
+
 import { ChatbotProvider } from '../../context/ChatbotContext';
-import { describe, it, expect } from 'vitest';
+import ChatbotBody from './ChatbotBody';
 
 describe('ChatbotBody', () => {
     it('should render the default bot message and logo', () => {
@@ -11,9 +12,9 @@ describe('ChatbotBody', () => {
                     id: 'msg-1',
                     content: 'hello there!',
                     role: 'bot',
-                    timestamp: new Date().toISOString()
-                }
-            ]
+                    timestamp: new Date().toISOString(),
+                },
+            ],
         ];
 
         render(
@@ -25,7 +26,9 @@ describe('ChatbotBody', () => {
         const messageText = screen.getByText('hello there!');
         expect(messageText).toBeInTheDocument();
 
-        const bubbleImg = screen.getAllByRole('img', { hidden: true }).find(img => img.alt === 'bot logo');
+        const bubbleImg = screen
+            .getAllByRole('img', { hidden: true })
+            .find((img) => img.alt === 'bot logo');
         expect(bubbleImg).toBeInTheDocument();
     });
 });

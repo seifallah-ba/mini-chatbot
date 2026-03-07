@@ -2,15 +2,11 @@ import { createContext, useContext } from 'react';
 
 const ChatbotContext = createContext({
     title: 'Customer Support',
-    logo: ''
+    logo: '',
 });
 
 export const ChatbotProvider = ({ title, logo, children }) => {
-    return (
-        <ChatbotContext.Provider value={{ title, logo }}>
-            {children}
-        </ChatbotContext.Provider>
-    );
+    return <ChatbotContext.Provider value={{ title, logo }}>{children}</ChatbotContext.Provider>;
 };
 
 export const useChatbotConfig = () => {

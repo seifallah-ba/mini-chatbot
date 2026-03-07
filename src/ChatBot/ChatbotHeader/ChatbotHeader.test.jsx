@@ -1,13 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import ChatbotHeader from './ChatbotHeader';
+import { describe, expect, it, vi } from 'vitest';
+
 import { ChatbotProvider } from '../../context/ChatbotContext';
-import { describe, it, expect, vi } from 'vitest';
+import ChatbotHeader from './ChatbotHeader';
 
 describe('ChatbotHeader', () => {
     it('should display logo, title, and close the chatbot on click', async () => {
-        const title = "Support Team";
-        const logo = "support-logo.png";
+        const title = 'Support Team';
+        const logo = 'support-logo.png';
         const mockSetIsOpen = vi.fn();
 
         render(
@@ -21,11 +22,11 @@ describe('ChatbotHeader', () => {
 
         // Verify Logo exists
         const images = screen.getAllByRole('img', { hidden: true });
-        const logoImg = images.find(img => img.getAttribute('src') === logo);
+        const logoImg = images.find((img) => img.getAttribute('src') === logo);
         expect(logoImg).toBeInTheDocument();
 
-        // Verify arrow down / close button exists 
-        const chevronImg = images.find(img => img.getAttribute('src').includes('chevron'));
+        // Verify arrow down / close button exists
+        const chevronImg = images.find((img) => img.getAttribute('src').includes('chevron'));
         expect(chevronImg).toBeInTheDocument();
 
         // Target the span that acts as a close button

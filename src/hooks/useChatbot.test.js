@@ -1,7 +1,8 @@
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { useChat } from './useChatbot';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import * as chatbotApi from '../services/chatbotApi';
+import { useChat } from './useChatbot';
 
 vi.mock('../services/chatbotApi', () => ({
     fetchBotReply: vi.fn(),
@@ -11,7 +12,7 @@ describe('useChat hook', () => {
     beforeEach(() => {
         // Mock crypto.randomUUID for tests since it might not be available in straight jsdom environments
         vi.stubGlobal('crypto', {
-            randomUUID: () => Math.random().toString(36).substring(2, 9)
+            randomUUID: () => Math.random().toString(36).substring(2, 9),
         });
         vi.clearAllMocks();
     });
@@ -24,7 +25,7 @@ describe('useChat hook', () => {
         const { result } = renderHook(() => useChat());
 
         expect(result.current.messages).toHaveLength(1);
-        expect(result.current.messages[0].content).toBe("hello there!");
+        expect(result.current.messages[0].content).toBe('hello there!');
         expect(result.current.loading).toBe(false);
         expect(result.current.error).toBeNull();
     });
@@ -69,7 +70,7 @@ describe('useChat hook', () => {
             await result.current.sendMessage('Hello');
         });
 
-        // When it errors, usually the 'Thinking...' message is removed. 
+        // When it errors, usually the 'Thinking...' message is removed.
         expect(result.current.messages).toHaveLength(initialCount + 1);
 
         const userMessage = result.current.messages[initialCount];

@@ -1,4 +1,4 @@
-const fallback = "Could you rephrase your question?";
+const fallback = 'Could you rephrase your question?';
 
 export function detectKeywords(text, responses) {
     const formattedText = text.toLowerCase();
@@ -7,5 +7,5 @@ export function detectKeywords(text, responses) {
         resp.keywords.some((keyword) => formattedText.includes(keyword))
     );
 
-    return matchedResponse?.response ?? fallback
+    return matchedResponse?.response ?? fallback;
 }

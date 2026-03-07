@@ -66,17 +66,26 @@
     border-bottom-right-radius: 0px;
 }
 
-.chatbot-bubble-group.grouped-messages .chatbot-bubble:not(:first-child) .bot-message .message-text {
+.chatbot-bubble-group.grouped-messages
+    .chatbot-bubble:not(:first-child)
+    .bot-message
+    .message-text {
     border-top-left-radius: 2px;
 }
 
 /* Flatten border radius for connected User messages */
-.chatbot-bubble-group.grouped-messages .chatbot-bubble:not(:last-child) .user-message .message-text {
+.chatbot-bubble-group.grouped-messages
+    .chatbot-bubble:not(:last-child)
+    .user-message
+    .message-text {
     border-bottom-right-radius: var(--border-radius-main);
     border-bottom-left-radius: 2px;
 }
 
-.chatbot-bubble-group.grouped-messages .chatbot-bubble:not(:first-child) .user-message .message-text {
+.chatbot-bubble-group.grouped-messages
+    .chatbot-bubble:not(:first-child)
+    .user-message
+    .message-text {
     border-top-right-radius: 2px;
 }
 
